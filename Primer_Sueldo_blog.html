@@ -1,0 +1,271 @@
+<title>Primer Sueldo</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: cabecera con menú, portada con nómina ilustrada, tarjetas de entradas y lectura a una columna. */
+:root{
+  --bg:#F2F5F9; --surface:#FFFFFF; --ink:#14284B; --muted:#53627C; --line:#D9E0EB;
+  --accent:#E8601C; --accent-ink:#FFFFFF; --soft:#E6ECF5; --ok:#1E7A55;
+  --b1:#14284B; --b2:#E8601C; --b3:#1E7A55;
+  --display:"Space Grotesk","Segoe UI",system-ui,sans-serif; --text:"Inter","Segoe UI",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0E1626; --surface:#16213A; --ink:#EAF0FA; --muted:#A3B1CA; --line:#2A3A5C;
+  --accent:#FF8240; --accent-ink:#1A1206; --soft:#1D2B49; --ok:#4FD1A0;
+  --b1:#7FA0D8; --b2:#FF8240; --b3:#4FD1A0; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0E1626; --surface:#16213A; --ink:#EAF0FA; --muted:#A3B1CA; --line:#2A3A5C;
+  --accent:#FF8240; --accent-ink:#1A1206; --soft:#1D2B49; --ok:#4FD1A0;
+  --b1:#7FA0D8; --b2:#FF8240; --b3:#4FD1A0; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.65 var(--text);padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
+a{color:var(--accent);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1040px;margin:0 auto}
+header.top{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between;padding-block:20px;border-bottom:1px solid var(--line)}
+.brand{font:700 1.45rem/1 var(--display);color:var(--ink);text-decoration:none;letter-spacing:-.01em}
+.brand b{color:var(--accent)}
+nav{display:flex;flex-wrap:wrap;gap:6px 22px}
+nav a{color:var(--muted);text-decoration:none;font-weight:500;font-size:.95rem;padding:4px 0;border-bottom:2px solid transparent}
+nav a[aria-current="page"],nav a:hover{color:var(--ink);border-color:var(--accent)}
+h1,h2,h3{font-family:var(--display);line-height:1.15;text-wrap:balance;letter-spacing:-.015em;margin:0}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding-block:56px 40px}
+.hero h1{font-size:clamp(2.2rem,5.4vw,3.6rem);margin-bottom:18px}
+.hero p.lead{font-size:1.15rem;color:var(--muted);max-width:34em;margin:0 0 24px}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-ink);font-weight:600;padding:12px 22px;border-radius:8px;text-decoration:none;border:0;font-family:var(--text);font-size:1rem;cursor:pointer}
+.btn:hover{filter:brightness(1.07)}
+.slip{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:22px 24px;font-variant-numeric:tabular-nums;box-shadow:0 10px 30px -18px rgba(20,40,75,.35)}
+.slip .cap{font:600 .72rem var(--text);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between;border-bottom:1px dashed var(--line);padding-bottom:10px;margin-bottom:14px}
+.slip .row{display:flex;justify-content:space-between;gap:12px;padding:7px 0;font-size:.98rem}
+.slip .row span:last-child{font-weight:600}
+.slip .net{border-top:2px solid var(--ink);margin-top:10px;padding-top:12px;font:700 1.25rem var(--display)}
+.bar{display:flex;height:12px;border-radius:6px;overflow:hidden;margin:14px 0 4px}
+.bar i{display:block;height:100%}
+.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:8px}
+h2.sec{font-size:1.6rem;margin:12px 0 22px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;padding-bottom:56px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:24px;display:flex;flex-direction:column;gap:12px;text-decoration:none;color:var(--ink);min-width:0}
+.card:hover{border-color:var(--accent)}
+.card .tag{font:600 .72rem var(--text);letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.card h3{font-size:1.3rem}
+.card p{margin:0;color:var(--muted);font-size:.98rem}
+.card .more{margin-top:auto;font-weight:600;color:var(--accent)}
+.card .meta{font-size:.85rem;color:var(--muted)}
+.about{background:var(--soft);border-radius:10px;padding:28px;margin-bottom:56px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}
+.about h3{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;font-family:var(--text);font-weight:600}
+.about p{margin:0;font-size:.98rem}
+article{max-width:700px;margin:0 auto;padding-block:48px 24px}
+article .tag{font:600 .75rem var(--text);letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+article h1{font-size:clamp(2rem,4.6vw,2.9rem);margin:10px 0 14px}
+article .meta{color:var(--muted);font-size:.92rem;margin-bottom:28px}
+article h2{font-size:1.45rem;margin:36px 0 10px}
+article p{margin:0 0 16px}
+article ul,article ol{padding-left:1.3em;margin:0 0 18px}
+article li{margin-bottom:8px}
+.kw{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0}
+.kw span{background:var(--soft);padding:4px 12px;border-radius:99px;font-size:.85rem;font-weight:500}
+.callout{background:var(--soft);border-radius:10px;padding:18px 20px;margin:22px 0}
+.callout p:last-child{margin:0}
+.ask{border:2px solid var(--accent);border-radius:10px;padding:18px 20px;margin:28px 0;font-weight:500}
+.tool{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px;margin:24px 0}
+.tool h3{font-size:1.05rem;margin-bottom:12px}
+.fields{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:14px}
+.fields label{display:flex;flex-direction:column;gap:4px;font-size:.85rem;color:var(--muted);font-weight:500;flex:1 1 120px;min-width:0}
+input[type=number],textarea,input[type=text]{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:9px 10px;width:100%}
+.out .line{display:flex;justify-content:space-between;gap:10px;padding:5px 0;font-variant-numeric:tabular-nums}
+.out .big{font:700 1.5rem var(--display);color:var(--ok)}
+.comments{border-top:1px solid var(--line);margin-top:40px;padding-top:24px}
+.comments h2{margin-top:0}
+.cm{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:10px}
+.cm b{display:block;font-size:.9rem}
+.cm p{margin:4px 0 0;white-space:pre-wrap}
+.note{font-size:.85rem;color:var(--muted)}
+.pager{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:36px 0 0;padding-top:20px;border-top:1px solid var(--line);font-weight:600}
+footer{border-top:1px solid var(--line);padding-block:28px 40px;color:var(--muted);font-size:.88rem;display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-between}
+footer p{margin:0;max-width:46em}
+@media (max-width:760px){.hero{grid-template-columns:1fr;padding-block:36px 28px;gap:28px}body{font-size:16px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="#">Primer <b>Sueldo</b></a>
+    <nav id="nav" aria-label="Principal"></nav>
+  </header>
+  <main id="view"></main>
+  <footer>
+    <p><b>Aviso:</b> los contenidos de Primer Sueldo tienen un fin exclusivamente educativo y divulgativo. No constituyen asesoramiento financiero personalizado.</p>
+    <p>Blog creado para la asignatura Técnica de la Comunicación Empresarial · ADE · UCAM</p>
+  </footer>
+</div>
+
+<script>
+const eur = n => n.toLocaleString('es-ES',{style:'currency',currency:'EUR',maximumFractionDigits:0});
+const L = (t,u) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
+
+const entries = [
+ { id:'entrada-1', tag:'Presupuesto', date:'3 de noviembre de 2026', read:'5 min',
+   title:'Cómo organizar tu primer sueldo: la regla 50/30/20',
+   extract:'Un método de 15 minutos para saber a dónde va cada euro que ganas.',
+   kw:['presupuesto','sueldo neto','regla 50/30/20','gastos fijos','ahorro'],
+   body:`
+<p><b>¿Te ha pasado que llegas a fin de mes y no sabes en qué se te ha ido el dinero?</b> Tranquilo: a casi todos nos pasa al empezar. La buena noticia es que con un método sencillo puedes recuperar el control en menos de 15 minutos.</p>
+<h2>¿Qué es un presupuesto?</h2>
+<p>Es un plan que decide, antes de gastar, a dónde va cada euro. No sirve para prohibirte cosas, sino para que tu dinero trabaje para ti.</p>
+<h2>La regla 50/30/20</h2>
+<p>Divide tus ingresos netos (lo que realmente te llega a la cuenta) en tres bloques:</p>
+<ul>
+<li><b>50 % necesidades:</b> alquiler, comida, transporte y facturas.</li>
+<li><b>30 % deseos:</b> ocio, salidas, suscripciones y ropa.</li>
+<li><b>20 % ahorro y deudas:</b> fondo de emergencia, inversión y pago de préstamos.</li>
+</ul>
+<div class="tool" id="t1"><h3>Calcula tu reparto</h3>
+<div class="fields"><label for="sal">Sueldo neto mensual (€)<input id="sal" type="number" min="0" step="50" value="1200"></label></div>
+<div class="out" id="o1"></div></div>
+<h2>Cómo ponerlo en marcha</h2>
+<ol>
+<li>Apunta tus ingresos netos del mes.</li>
+<li>Revisa los gastos del último mes en la app de tu banco.</li>
+<li>Clasifícalos en los tres bloques.</li>
+<li>Ajusta los porcentajes a tu realidad: si tu alquiler es alto, tu 50 % puede ser un 60 %.</li>
+<li>Automatiza el ahorro con una transferencia el mismo día que cobras.</li>
+</ol>
+<h2>Herramientas útiles</h2>
+<p>Una hoja de cálculo, la app de tu banco o las guías gratuitas de ${L('Finanzas para Todos','https://www.finanzasparatodos.es')}, el portal de educación financiera de la CNMV y el Banco de España.</p>
+<p>Ningún método es perfecto, pero tener alguno es lo que marca la diferencia.</p>
+<div class="ask">Y tú, ¿llevas un presupuesto o gastas «a ojo»? Cuéntamelo en los comentarios y dime qué porcentaje te cuesta más cumplir.</div>`,
+   init(){ const s=document.getElementById('sal'),o=document.getElementById('o1');
+     const f=()=>{const v=Math.max(0,+s.value||0);
+       o.innerHTML=[['Necesidades (50 %)',.5,'--b1'],['Deseos (30 %)',.3,'--b2'],['Ahorro y deudas (20 %)',.2,'--b3']]
+        .map(([n,p,c])=>`<div class="line"><span><i class="sw" style="background:var(${c})"></i>${n}</span><b>${eur(v*p)}</b></div>`).join('')
+        +`<div class="bar"><i style="width:50%;background:var(--b1)"></i><i style="width:30%;background:var(--b2)"></i><i style="width:20%;background:var(--b3)"></i></div>`;};
+     s.addEventListener('input',f); f(); } },
+
+ { id:'entrada-2', tag:'Ahorro e inversión', date:'10 de noviembre de 2026', read:'5 min',
+   title:'El truco que premia a los pacientes: el interés compuesto',
+   extract:'Por qué empezar pronto y con poco suele ganar a empezar tarde y con mucho.',
+   kw:['interés compuesto','fondo de emergencia','inflación','rentabilidad','inversión a largo plazo'],
+   body:`
+<p><b>Si te dijeran que tu dinero puede generar dinero mientras duermes, ¿lo creerías?</b> No es magia, es interés compuesto, y cuanto antes empieces, más a tu favor juega el tiempo.</p>
+<h2>¿Qué es el interés compuesto?</h2>
+<p>Es cobrar intereses no solo sobre lo que ahorraste, sino también sobre los intereses que ya has ganado. Es el efecto «bola de nieve».</p>
+<div class="callout"><p><b>Ejemplo:</b> si inviertes 1.000 € al 3 % anual durante 10 años, no acabas con 1.300 €, sino con unos <b>1.344 €</b>, porque cada año los intereses también generan intereses.</p></div>
+<div class="tool"><h3>Simula la bola de nieve</h3>
+<div class="fields">
+<label for="c0">Capital inicial (€)<input id="c0" type="number" min="0" step="100" value="1000"></label>
+<label for="cm">Aportación mensual (€)<input id="cm" type="number" min="0" step="10" value="0"></label>
+<label for="cr">Interés anual (%)<input id="cr" type="number" min="0" step="0.5" value="3"></label>
+<label for="cy">Años<input id="cy" type="number" min="1" max="60" step="1" value="10"></label></div>
+<div class="out" id="o2"></div>
+<p class="note">Cálculo ilustrativo con capitalización anual y sin comisiones ni impuestos. No es una previsión de rentabilidad.</p></div>
+<h2>El tiempo es tu mejor aliado</h2>
+<p>Empezar con poco a los 20 años suele valer más que empezar con mucho a los 40. Por eso lo importante no es cuánto ahorras al principio, sino empezar.</p>
+<h2>Antes de invertir, tres pasos</h2>
+<ul>
+<li><b>Fondo de emergencia:</b> entre 3 y 6 meses de gastos básicos en una cuenta accesible.</li>
+<li><b>Eliminar deudas caras:</b> pagar una tarjeta al 20 % supera casi cualquier rentabilidad.</li>
+<li><b>Entender lo que contratas:</b> si no sabes explicarlo, no lo compres.</li>
+</ul>
+<h2>Ojo con la inflación</h2>
+<p>Si tu dinero está parado, pierde poder adquisitivo porque los precios suben. Por eso conviene conocer las alternativas de ahorro e inversión. Puedes consultar información oficial en la ${L('CNMV','https://www.cnmv.es')} y en el ${L('Portal del Cliente Bancario del Banco de España','https://clientebancario.bde.es')}.</p>
+<p>Toda inversión conlleva riesgo y este blog es meramente educativo, no una recomendación personalizada.</p>
+<div class="ask">¿A qué edad empezaste (o empezarás) a ahorrar? ¿Qué es lo que más te frena? Cuéntalo en los comentarios.</div>`,
+   init(){ const ids=['c0','cm','cr','cy'].map(i=>document.getElementById(i)),o=document.getElementById('o2');
+     const f=()=>{const [c0,cm,cr,cy]=ids.map(e=>Math.max(0,+e.value||0));let b=c0;
+       for(let y=0;y<Math.round(cy);y++) b=b*(1+cr/100)+cm*12;
+       const put=c0+cm*12*Math.round(cy);
+       o.innerHTML=`<div class="line"><span>Has aportado</span><b>${eur(put)}</b></div><div class="line"><span>Intereses generados</span><b>${eur(b-put)}</b></div><div class="line"><span>Capital final</span><span class="big">${eur(b)}</span></div>`;};
+     ids.forEach(e=>e.addEventListener('input',f)); f(); } },
+
+ { id:'entrada-3', tag:'Errores y deudas', date:'17 de noviembre de 2026', read:'4 min',
+   title:'5 errores financieros que cometemos a los 20 (y cómo evitarlos)',
+   extract:'Los fallos más habituales con el dinero, para que no tengas que aprenderlos a base de sustos.',
+   kw:['gastos hormiga','tarjeta de crédito','comisiones','deuda','educación financiera'],
+   body:`
+<p><b>Equivocarse con el dinero es normal, pero algunos errores cuestan caro.</b> Aquí tienes los cinco más habituales para que no tengas que aprenderlos a base de sustos.</p>
+<h2>Los 5 errores</h2>
+<ol>
+<li><b>No tener un fondo de emergencia.</b> Un imprevisto (avería, médico, paro) te obliga a endeudarte. <i>Solución:</i> empieza con 20 € al mes.</li>
+<li><b>Usar la tarjeta de crédito como dinero extra.</b> No es tu dinero, es un préstamo y los intereses pueden ser muy altos. <i>Solución:</i> paga siempre el total o usa débito.</li>
+<li><b>Los gastos hormiga.</b> Cafés, suscripciones olvidadas o envíos a domicilio suman mucho al mes. <i>Solución:</i> revisa tus suscripciones cada trimestre.</li>
+<li><b>Invertir por moda.</b> Comprar lo que se hace viral en redes sin entenderlo es apostar, no invertir. <i>Solución:</i> desconfía de las promesas de «rentabilidad garantizada».</li>
+<li><b>No comparar antes de contratar.</b> Comisiones de cuentas, seguros o préstamos que podrías evitar. <i>Solución:</i> compara y lee la letra pequeña.</li>
+</ol>
+<div class="tool"><h3>¿Cuánto se te van en gastos hormiga?</h3>
+<div class="fields">
+<label for="h1">Gasto diario pequeño (€)<input id="h1" type="number" min="0" step="0.5" value="3"></label>
+<label for="h2">Días al mes<input id="h2" type="number" min="0" max="31" value="20"></label></div>
+<div class="out" id="o3"></div></div>
+<h2>Para profundizar</h2>
+<p>La ${L('OCU','https://www.ocu.org')} ofrece comparativas independientes y el Banco de España tiene guías sobre tus derechos como cliente bancario.</p>
+<div class="ask">¿Cuál de estos errores has cometido tú? ¿Se te ocurre alguno más? Deja tu experiencia en los comentarios, seguro que ayuda a otros lectores.</div>`,
+   init(){ const a=document.getElementById('h1'),b=document.getElementById('h2'),o=document.getElementById('o3');
+     const f=()=>{const m=(+a.value||0)*(+b.value||0);
+       o.innerHTML=`<div class="line"><span>Al mes</span><b>${eur(m)}</b></div><div class="line"><span>Al año</span><span class="big" style="color:var(--accent)">${eur(m*12)}</span></div>`;};
+     a.addEventListener('input',f); b.addEventListener('input',f); f(); } }
+];
+
+const nav=document.getElementById('nav'), view=document.getElementById('view');
+function esc(s){const d=document.createElement('div');d.textContent=s;return d.innerHTML}
+function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'[]');localStorage.setItem(k,JSON.stringify(v))}catch(e){return []}}
+
+function home(){
+  document.title='Primer Sueldo';
+  view.innerHTML=`
+  <section class="hero">
+    <div><h1>Tu dinero, sin letra pequeña</h1>
+    <p class="lead">Educación financiera para jóvenes que acaban de cobrar su primera nómina: presupuesto, ahorro, deudas y los errores que conviene evitar, explicado sin tecnicismos.</p>
+    <a class="btn" href="#entrada-1">Empieza aquí</a></div>
+    <div class="slip" aria-label="Ejemplo de nómina repartida con la regla 50/30/20">
+      <div class="cap"><span>Tu primer sueldo</span><span>Ejemplo</span></div>
+      <div class="row"><span><i class="sw" style="background:var(--b1)"></i>Necesidades</span><span>600 €</span></div>
+      <div class="row"><span><i class="sw" style="background:var(--b2)"></i>Deseos</span><span>360 €</span></div>
+      <div class="row"><span><i class="sw" style="background:var(--b3)"></i>Ahorro y deudas</span><span>240 €</span></div>
+      <div class="bar"><i style="width:50%;background:var(--b1)"></i><i style="width:30%;background:var(--b2)"></i><i style="width:20%;background:var(--b3)"></i></div>
+      <div class="row net"><span>Neto</span><span>1.200 €</span></div>
+    </div>
+  </section>
+  <h2 class="sec">Últimas entradas</h2>
+  <div class="cards">${entries.map(e=>`
+    <a class="card" href="#${e.id}"><span class="tag">${e.tag}</span><h3>${e.title}</h3><p>${e.extract}</p><span class="meta">${e.date} · ${e.read} de lectura</span><span class="more">Leer más →</span></a>`).join('')}
+  </div>
+  <section class="about" aria-label="Sobre el blog">
+    <div><h3>Temática</h3><p>Educación financiera básica y práctica para quien empieza a gestionar su dinero.</p></div>
+    <div><h3>Para quién</h3><p>Jóvenes de 18 a 30 años, estudiantes o recién incorporados al mercado laboral.</p></div>
+    <div><h3>Objetivo</h3><p>Divulgar y aconsejar con lenguaje sencillo, y animarte a actuar esta misma semana.</p></div>
+  </section>`;
+}
+
+function post(i){
+  const e=entries[i], prev=entries[i-1], next=entries[i+1], key='ps-'+e.id;
+  document.title=e.title+' · Primer Sueldo';
+  view.innerHTML=`<article>
+    <span class="tag">${e.tag}</span><h1>${e.title}</h1>
+    <div class="meta">${e.date} · ${e.read} de lectura</div>
+    ${e.body}
+    <div class="kw" aria-label="Palabras clave">${e.kw.map(k=>`<span>${k}</span>`).join('')}</div>
+    <section class="comments"><h2>Comentarios</h2>
+      <div id="cl"></div>
+      <form id="cf"><div class="fields"><label for="cn">Nombre<input id="cn" type="text" maxlength="40" required></label></div>
+      <div class="fields"><label for="ct">Tu comentario<textarea id="ct" rows="3" maxlength="500" required></textarea></label></div>
+      <button class="btn" type="submit">Publicar comentario</button>
+      <p class="note">Los comentarios de esta versión se guardan solo en tu navegador.</p></form>
+    </section>
+    <div class="pager"><span>${prev?`<a href="#${prev.id}">← ${prev.tag}</a>`:''}</span><span>${next?`<a href="#${next.id}">${next.tag} →</a>`:`<a href="#">Volver al inicio</a>`}</span></div>
+  </article>`;
+  e.init();
+  const cl=document.getElementById('cl');
+  const draw=()=>{const l=store(key);cl.innerHTML=l.length?l.map(c=>`<div class="cm"><b>${esc(c.n)}</b><p>${esc(c.t)}</p></div>`).join(''):'<p class="note">Aún no hay comentarios. Sé el primero en compartir tu experiencia.</p>'};
+  draw();
+  document.getElementById('cf').addEventListener('submit',ev=>{ev.preventDefault();
+    const n=document.getElementById('cn').value.trim(),t=document.getElementById('ct').value.trim();
+    if(!n||!t)return; const l=store(key); l.push({n,t}); store(key,l); ev.target.reset(); draw();});
+}
+
+function route(){
+  const h=location.hash.replace('#',''), i=entries.findIndex(e=>e.id===h);
+  nav.innerHTML=[['','Inicio'],...entries.map(e=>[e.id,e.tag])].map(([id,t])=>`<a href="#${id}" ${id===h?'aria-current="page"':''}>${t}</a>`).join('');
+  i>=0?post(i):home(); window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route); route();
+</script>
